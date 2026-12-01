@@ -1,0 +1,272 @@
+---
+title: "Case Study: Modeling Penguin Body Mass"
+subtitle: "Linear regression with one predictor"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    code_folding: show
+    theme: readable
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE,
+                      fig.width = 7, fig.height = 4.5)
+```
+
+We fit models with `lm()`, the linear model function that comes with R. 
+
+
+You may also check out the **tidymodels** package, which fits the same model with `linear_reg() |> fit(...)`. The numbers are identical; only the code looks different.
+
+# Welcome to modeling!
+
+In this case study we use a real `penguins` data set to learn how to describe the relationship between two variables with a **model**, how to read the model, and how to use it to make predictions.
+
+## Learning objectives 
+
+- Describe the relationship between two quantitative variables with a plot and a correlation
+- Fit a simple linear regression model and write down the estimated equation
+- Interpret the slope and the intercept in the context of the data
+- Make predictions, and recognize when a prediction is **extrapolation**
+- Fit and interpret a model with a **categorical** predictor
+
+---
+
+# Part 1: Setting up
+
+## Packages
+
+```{r load-packages}
+library(tidyverse)
+library(palmerpenguins)
+```
+
+## Data
+
+The data are in the **palmerpenguins** package that we have seen before.  Recall, the package describes three species of penguins (Adelie, Chinstrap, and Gentoo) from islands in the Palmer Archipelago, Antarctica, measured between 2007 and 2009 by Dr. Kristen Gorman and the Palmer Station Long Term Ecological Research Program. The data set is called `penguins`. Do you remember how to find(what `R` command? ) this package information? 
+
+```{r demo-glimpse}
+glimpse(penguins)
+```
+
+A few penguins are missing measurements. Let's count how many.
+
+```{r demo-missing}
+penguins |>
+  summarize(
+    missing_flipper = sum(is.na(flipper_length_mm)),
+    missing_mass = sum(is.na(body_mass_g))
+  )
+```
+
+Two penguins are missing both measurements. R will quietly leave them out when we fit models and make plots.
+
+Our goal is to understand how body measurements and attributes of penguins relate to their **body mass**. In modeling language, `body_mass_g` is our **response** (outcome) variable.
+
+---
+
+# Part 2: Explore the relationship
+
+## Visualize
+
+Can you use `ggplot` to visualize the relationship between `flipper_length_mm` and `body_mass_g`? Do it yourself before looking at the code below
+
+
+```{r }
+# Your code below 
+```
+
+
+
+
+```{r demo-scatter}
+ggplot(penguins, aes(x = flipper_length_mm, y = body_mass_g)) +
+  geom_point() +
+  labs(
+    x = "Flipper length (mm)",
+    y = "Body mass (g)",
+    title = "Body mass vs. flipper length of penguins"
+  )
+```
+
+- **Your turn:** Describe the **direction**, **form**, and **strength** of the relationship in two or three sentences.
+
+*Add your response here.*
+
+## Correlation
+
+- **Your turn:** What is correlation, and what values can it take? Then calculate the correlation between flipper length and body mass. (Hint: `cor()` needs `use = "complete.obs"` because of the missing values.)
+
+```{r yt-correlation}
+
+# add your code here
+```
+
+*Add your response here.*
+
+---
+
+# Part 3: Fit a model
+
+## Defining the model
+
+- **Your turn:** Write the population model for body mass as a function of flipper length, using the symbols $\beta_0$, $\beta_1$, and $\epsilon$.
+
+*Add your response here.*
+
+## Fitting the model
+
+- **Your turn:** Fit a linear regression model that predicts body mass from flipper length and display the results. Save the model as `m_flipper`.
+
+```{r yt-fit-flipper}
+
+# add your code here
+```
+
+- **Your turn:** Write the estimated model. Look for the *Estimate* column in the output.
+
+*Add your response here.*
+
+## Interpreting the slope and intercept
+
+- **Your turn:** Interpret the slope and the intercept in the context of the data.
+
+*Add your response here.*
+
+- **Your turn:** Is the intercept meaningful here? Why or why not?
+
+*Add your response here.*
+
+## Residuals
+
+A **residual** is the difference between an observed value and the value the model predicts: residual = observed - predicted.
+
+- **Your turn:** The first penguin in the data has a flipper length of 181 mm and a body mass of 3750 g. What body mass does the model predict for it, and what is its residual?
+
+```{r yt-residual}
+
+# add your code here
+```
+
+*Add your response here.*
+
+---
+
+# Part 4: Visualize and predict
+
+## The model on the plot
+
+- **Your turn:** Recreate the scatterplot, this time adding the regression line with `geom_smooth(method = "lm")`.
+
+```{r yt-plot-line}
+
+# add your code here
+```
+
+- **Your turn:** A straight line is not the only model we can draw. Change `method = "lm"` to `method = "loess"` to let the curve bend. Is a straight line a reasonable summary here?
+
+```{r yt-plot-loess}
+
+# add your code here
+```
+
+*Add your response here.*
+
+## Predictions
+
+- **Your turn:** What body mass does the model predict for penguins with a flipper length of 190 mm and of 210 mm?
+
+```{r yt-predict}
+
+# add your code here
+```
+
+*Add your response here.*
+
+- **Your turn:** Now predict the body mass of a penguin with a flipper length of 100 mm. Should you trust this prediction?
+
+```{r yt-extrapolate}
+
+# add your code here
+```
+
+*Add your response here.*
+
+## How much does the model explain?
+
+The square of the correlation, $r^2$ (or **R-squared**), is the proportion of the variability in the response that is explained by the model.
+
+- **Your turn:** Find R-squared for this model and interpret it.
+
+```{r yt-r2}
+
+# add your code here
+```
+
+*Add your response here.*
+
+---
+
+# Part 5: A categorical predictor
+
+## Species and body mass
+
+A different researcher wants to look at body mass by **species**. How are the variables in this analysis different?
+
+*Add your response here.*
+
+- **Your turn:** Make an appropriate plot of body mass by species, and calculate the mean body mass of each species.
+
+```{r yt-boxplot-species}
+
+# add your code here
+```
+
+```{r yt-means-species}
+
+# add your code here
+```
+
+*Add your response here.*
+
+- **Your turn:** Fit a model that predicts body mass from species. Save it as `m_species`.
+
+```{r yt-fit-species}
+
+# add your code here
+```
+
+*Add your response here.*
+
+- **Your turn:** Interpret each coefficient. Why is Adelie missing from the output?
+
+*Add your response here.*
+
+- **Your turn:** Predict the body mass of a penguin of each species. Where have we seen these values before?
+
+```{r yt-predict-species}
+
+# add your code here
+```
+
+*Add your response here.*
+
+
+---
+
+# Wrap-up
+
+## Key takeaways
+
+- A **model** summarizes the relationship between a response and one or more predictors, and can be used to describe, explain, or predict.
+- The least squares line minimizes the sum of squared residuals. The **slope** is the expected change in the response for a one-unit increase in the predictor; the **intercept** is the expected response when the predictor is 0, which may not be meaningful.
+- Do not predict outside the range of the data (**extrapolation**).
+- With a categorical predictor, one level is the **baseline** and each coefficient is a difference from it.
+- Plot your data first, and keep in mind that a model describes an *association*, not necessarily a cause.
+
+## Learning gains
+
+Reflecting on this case study, what is the single biggest idea about models you feel you understand? What is one thing about the code or the interpretation that still feels confusing?
+
+*Add your response here.*
